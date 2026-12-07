@@ -77,7 +77,6 @@ header.top nav a:hover, header.top nav a[aria-current] { color: var(--fg); }
 @media (prefers-reduced-motion: reduce) { .hello h1 .cursor { animation: none; } }
 
 .label { color: var(--dim); margin: 0 0 1rem; }
-.label::before { content: "$ "; color: var(--accent); }
 
 ul.essays { list-style: none; padding: 0; margin: 0; }
 ul.essays li { display: flex; align-items: baseline; gap: .75rem; padding: .35rem 0; }
@@ -89,7 +88,6 @@ ul.essays .film { color: var(--dim); flex: none; }
 /* essay */
 .meta { color: var(--dim); margin-bottom: 3rem; }
 .meta h1 { color: var(--fg); font-size: 15px; font-weight: 600; margin: 0; }
-.meta h1::before { content: "# "; color: var(--accent); }
 
 article p { margin: 0 0 1.5em; }
 article p.lede { color: var(--accent); margin-bottom: 2em; }

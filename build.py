@@ -124,7 +124,7 @@ def main():
   <h1>{SITE}<span class="cursor"></span></h1>
   {tagline}
 </section>
-<p class="label">ls essays/</p>
+<p class="label">essays</p>
 <ul class="essays">
 {items}
 </ul>"""
@@ -132,7 +132,7 @@ def main():
 
     about = render_body((CONTENT / "_about.md").read_text(encoding="utf-8")).replace(' class="lede"', "")
     (PUBLIC / "about.html").write_text(
-        page(f"about — {SITE}", f'<p class="label">cat about.txt</p>\n{about}', current="about"),
+        page(f"about — {SITE}", about, current="about"),
         encoding="utf-8",
     )
     print(f"built {len(essays)} essay(s) → {PUBLIC}")
