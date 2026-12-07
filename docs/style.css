@@ -90,7 +90,7 @@ ul.essays .film { color: var(--dim); flex: none; }
 .meta h1 { color: var(--fg); font-size: 15px; font-weight: 600; margin: 0; }
 
 article p { margin: 0 0 1.5em; }
-article p.lede { color: var(--accent); margin-bottom: 2em; }
+article p.lede { margin-bottom: 1.5em; }
 
 .poem {
   margin: 2.5em 0;
