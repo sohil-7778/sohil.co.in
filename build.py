@@ -43,6 +43,7 @@ def page(title, body, current=""):
 </header>
 {body}
 </div>
+<script data-goatcounter="https://sohil.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
