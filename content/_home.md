@@ -1,1 +1,1 @@
-[one line about the work, in your words. shown under your name on the home page.]
+an uncomplicated man — with coordinates between lover and king on the archetypal plane
