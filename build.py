@@ -51,7 +51,14 @@ def text_block(raw, cls=""):
     if re.fullmatch(r"\[[^\]]*\]", raw, re.S):
         return f'<p class="placeholder">{html.escape(raw[1:-1])}</p>'
     c = f' class="{cls}"' if cls else ""
-    return f"<p{c}>{html.escape(raw)}</p>"
+    return f"<p{c}>{inline(raw)}</p>"
+
+
+def inline(raw):
+    """Escape text; _underscores_ become italics, single line breaks are kept."""
+    t = html.escape(raw)
+    t = re.sub(r"(?<![\w])_(.+?)_(?![\w])", r"<em>\1</em>", t, flags=re.S)
+    return re.sub(r"[ \t]*\n[ \t]*", "<br>\n", t)
 
 
 def render_body(src):
