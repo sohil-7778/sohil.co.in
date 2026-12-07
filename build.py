@@ -20,10 +20,9 @@ SITE = "sohil"
 MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
-def page(title, body, depth=0, current=""):
-    up = "../" * depth
+def page(title, body, current=""):
     nav = lambda href, label: (
-        f'<a href="{up}{href}"' + (' aria-current="page"' if current == label else "") + f">{label}</a>"
+        f'<a href="{href}"' + (' aria-current="page"' if current == label else "") + f">{label}</a>"
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -31,13 +30,13 @@ def page(title, body, depth=0, current=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<link rel="stylesheet" href="{up}style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="name" href="{up}index.html">{SITE}</a>
-  <nav>{nav("index.html", "essays")}{nav("about.html", "about")}</nav>
+  <a class="name" href="/">{SITE}</a>
+  <nav>{nav("/", "essays")}{nav("/about/", "about")}</nav>
 </header>
 {body}
 </div>
@@ -100,6 +99,18 @@ def nice_date(d):
     return f"{MONTHS[int(m) - 1]} {y}"
 
 
+def write(path, doc):
+    """Write a page as path/index.html (clean URL /path/), plus a redirect at the old path.html."""
+    d = PUBLIC / path
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(doc, encoding="utf-8")
+    (PUBLIC / f"{path}.html").write_text(
+        f'<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/{path}/">'
+        f'<link rel="canonical" href="/{path}/"><a href="/{path}/">moved</a>\n',
+        encoding="utf-8",
+    )
+
+
 def main():
     essays = sorted(
         (read_essay(p) for p in CONTENT.glob("*.md") if not p.name.startswith("_")),
@@ -115,15 +126,13 @@ def main():
 <article>
 {render_body(e["body"])}
 </article>
-<footer><a href="../index.html">← essays</a><span>— end —</span></footer>"""
-        (PUBLIC / "essays" / f'{e["slug"]}.html').write_text(
-            page(f'{e["title"]} — {SITE}', body, depth=1), encoding="utf-8"
-        )
+<footer><a href="/">← essays</a><span>— end —</span></footer>"""
+        write(f'essays/{e["slug"]}', page(f'{e["title"]} — {SITE}', body))
 
     tagline = text_block((CONTENT / "_home.md").read_text(encoding="utf-8"))
     items = "\n".join(
         f'<li><span class="date">{e["date"][:7]}</span>'
-        f'<a href="essays/{e["slug"]}.html">{html.escape(e["title"])}</a>'
+        f'<a href="/essays/{e["slug"]}/">{html.escape(e["title"])}</a>'
         f'<span class="leader"></span><span class="film">{html.escape(e.get("film", ""))}</span></li>'
         for e in essays
     )
@@ -138,10 +147,7 @@ def main():
     (PUBLIC / "index.html").write_text(page(SITE, home, current="essays"), encoding="utf-8")
 
     about = render_body((CONTENT / "_about.md").read_text(encoding="utf-8")).replace(' class="lede"', "")
-    (PUBLIC / "about.html").write_text(
-        page(f"about — {SITE}", about, current="about"),
-        encoding="utf-8",
-    )
+    write("about", page(f"about — {SITE}", about, current="about"))
     print(f"built {len(essays)} essay(s) → {PUBLIC}")
 
 
