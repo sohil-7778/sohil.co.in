@@ -1,1 +1,9 @@
-[about: a few lines in your own words. who you are, why you write about films, what you look for in them. this placeholder is shown dimmed until you replace it.]
+i'm sohil.
+
+iit kanpur graduate. product manager by profession.
+
+i love to build; i live to write.
+
+interested in life, people, philosophy, language and religion.
+
+still working on "about"; keep checking for updates.
